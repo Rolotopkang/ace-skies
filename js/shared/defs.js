@@ -41,7 +41,7 @@ export const BAR_NAMES = ['速度', '机动', '稳定', '对空', '对地', '防
 
 // c1/c2/c3 涂装三色；k 迷彩样式 0 纯色 1 分块 2 数码 3 条纹 4 机翼色带
 export const PAINTS = [
-  { id: 'std', name: '制式灰', c: ['#747c84', '#5f676f', '#8d959c'], k: 1, lv: 1 },
+  { id: 'std', name: '制式灰', c: ['#a4a8a9', '#8d9295', '#b6babb'], k: 1, lv: 1 },
   { id: 'sea', name: '海盾蓝', c: ['#5d7f9c', '#2f4f6d', '#8fb0c4'], k: 1, lv: 1 },
   { id: 'sand', name: '赤砂', c: ['#b49468', '#7c5c3c', '#cfb68c'], k: 1, lv: 2 },
   { id: 'wood', name: '林莽', c: ['#5f6b48', '#38432f', '#8a8a66'], k: 1, lv: 3 },
@@ -53,7 +53,7 @@ export const PAINTS = [
   { id: 'tiger', name: '虎纹', c: ['#d98a24', '#191715', '#f0b04c'], k: 3, lv: 18 },
   { id: 'gold', name: '王牌金', c: ['#c89a3a', '#5b4217', '#f0d58a'], k: 4, lv: 25 },
 ];
-export const TEAM_PAINT = [{ c: ['#7c8791', '#566470', '#9aa7b0'], k: 1 }, { c: ['#6a5550', '#3c2f2e', '#8d736a'], k: 1 }];
+export const TEAM_PAINT = [{ c: ['#b3b7b6', '#9ea4a5', '#c2c5c4'], k: 1 }, { c: ['#5a5d60', '#3f4245', '#74777a'], k: 1 }];
 
 export const TODS = { dawn: '破晓', day: '白昼', dusk: '黄昏', storm: '风暴', night: '月夜' };
 // base: 两队出生点 [x, z, 朝向]；zones: A/B/C 空域；hq: 战略目标；city: [x, z, 半径]
