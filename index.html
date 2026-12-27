@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iappRSGaYmGbU+iNmsJ5teYDqM/22V2OW3B2sEfXSmU='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
+<meta name="ace-net" content="p2p">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>王牌空战 ACE SKIES</title>
+<meta name="description" content="网页版街机空战：8v8 联机争夺制空权，六章剧情战役，十款战机，可与好友合作出击。">
+<meta name="theme-color" content="#06182c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%2306182c'/%3E%3Cpath d='M32 7l4.5 18L56 41v5l-17-4 6 12v4l-13-5-13 5v-4l6-12-17 4v-5l19.500-16z' fill='%238fe6ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<link rel="modulepreload" href="./vendor/three/three.core.js">
+<link rel="modulepreload" href="./vendor/three/three.module.js">
+<link rel="modulepreload" href="./js/game/audio.js">
+<link rel="modulepreload" href="./js/game/camera.js">
+<link rel="modulepreload" href="./js/game/game.js">
+<link rel="modulepreload" href="./js/game/hud.js">
+<link rel="modulepreload" href="./js/game/input.js">
+<link rel="modulepreload" href="./js/game/profile.js">
+<link rel="modulepreload" href="./js/game/world.js">
+<link rel="modulepreload" href="./js/gfx/airframes.js">
+<link rel="modulepreload" href="./js/gfx/atmo.js">
+<link rel="modulepreload" href="./js/gfx/city.js">
+<link rel="modulepreload" href="./js/gfx/clouds.js">
+<link rel="modulepreload" href="./js/gfx/engine.js">
+<link rel="modulepreload" href="./js/gfx/fx.js">
+<link rel="modulepreload" href="./js/gfx/geo.js">
+<link rel="modulepreload" href="./js/gfx/ground.js">
+<link rel="modulepreload" href="./js/gfx/noise.js">
+<link rel="modulepreload" href="./js/gfx/planes.js">
+<link rel="modulepreload" href="./js/gfx/props.js">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/net/net.js">
+<link rel="modulepreload" href="./js/net/p2p.js">
+<link rel="modulepreload" href="./js/shared/ai.js">
+<link rel="modulepreload" href="./js/shared/defs.js">
+<link rel="modulepreload" href="./js/shared/flight.js">
+<link rel="modulepreload" href="./js/shared/lobby.js">
+<link rel="modulepreload" href="./js/shared/match.js">
+<link rel="modulepreload" href="./js/shared/math.js">
+<link rel="modulepreload" href="./js/shared/missions.js">
+<link rel="modulepreload" href="./js/shared/proto.js">
+<link rel="modulepreload" href="./js/shared/terrain.js">
+<link rel="modulepreload" href="./js/ui/menu.js">
+<link rel="modulepreload" href="./js/ui/stage.js">
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="hud"></canvas><div id="ui"></div><div id="toast"></div>
+<div id="boot"><div><b>ACE SKIES</b><span>王牌空战</span><i><em></em></i><p>正在整备战机</p></div></div>
+<noscript>需要启用 JavaScript 才能游玩。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
