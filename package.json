@@ -1,0 +1,23 @@
+{
+  "name": "ace-skies",
+  "version": "1.0.0",
+  "private": true,
+  "description": "王牌空战 ACE SKIES - 网页版多人联机空战",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tools/test-sim.mjs && node tools/test-server.mjs",
+    "build:pages": "node tools/build-pages.mjs",
+    "test:p2p": "node tools/build-pages.mjs && node tools/test-p2p.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "peerjs": "1.5.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
