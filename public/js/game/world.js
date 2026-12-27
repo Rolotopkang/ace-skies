@@ -7,6 +7,7 @@ export class World {
   async build(map, tod, prog) {
     if (this.map === map && this.tod === tod) { prog(1); return; } prog(.05); let H = this.cache.get(map); if (!H) { H = await buildHeights(map, (v) => prog(.05 + v * .6)); if (this.cache.size > 1) this.cache.delete(this.cache.keys().next().value); this.cache.set(map, H); } prog(.7); await nap(); this.E.time(tod, map); if (this.map !== map) this.ground.set(map, H); else this.ground.bakeSun(); prog(.8); await nap(); if (this.map !== map) { this.city.set(map, this.ground); prog(.9); await nap(); this.props.scenery(map, this.ground.at); } else this.city.bake(this.ground); this.map = map; this.tod = tod; this.E.cold = 2; prog(1);
   }
+  view(c, q) { this.ground.update(c); this.city.view(c, q); }
   // 地表高度（海面为 0）
   floor = (x, z) => Math.max(0, this.ground.at(x, z));
   wet(x, z) { return this.ground.at(x, z) < .5; }

@@ -18,6 +18,9 @@ function noiseFor(seed) {
 }
 const mask = (B, x, z) => { let s = 0; for (const [bx, bz, r] of B) { const dx = x - bx, dz = z - bz, k = (dx * dx + dz * dz) / (r * r); if (k < 9) s += Math.exp(-k); } return Math.min(s, 1.3); };
 
+// 陡崖：把某一高度带压成崖壁，k 控制在哪里出现
+const cliff = (h, c, W, k) => { const x = (h - c + W) / (2 * W); if (x <= 0 || x >= 1 || k <= 0) return h; return c - W + 2 * W * lerp(x, smooth(.36, .64, x), k); };
+const cliffs = (N, x, z, h, B) => { if (h < 5) return h; const n = N.n(x / 1700 + 4, z / 1700), q = N.n(x / 420, z / 420 + 9); for (const [c, W, a] of B) { const t = c * (1 + .22 * N.n(x / 2600 + c, z / 2600)); h = cliff(h, t, W, clamp(a + n * 1.3 + q * .3, 0, 1)); } return h; };
 // 每个战区返回 { h: 高度, moist: 植被 0..1 }
 const GEN = {
   bay(N) {
@@ -25,14 +28,14 @@ const GEN = {
     return (x, z) => {
       const wx = x + N.fbm(x / 3800, z / 3800, 3) * 1500, wz = z + N.fbm(x / 3800 + 40, z / 3800, 3) * 1500, m = mask(B, wx, wz) - .5 + N.fbm(x / 1500, z / 1500, 4) * .16; if (m < 0) return Math.max(-120, m * 420);
       const mt = smooth(-6800, -14500, z) * smooth(.05, .6, m), hill = N.fbm(x / 2400 + 9, z / 2400, 5) * .5 + .5, pk = Math.exp(-((x - 6500) ** 2 + (z + 15800) ** 2) / 1.5e7), sw = smooth(4000, 7500, z) * smooth(0, .4, m);
-      return m * 170 * smooth(-.02, .2, m) + m * 24 + hill * hill * 210 * smooth(.05, .5, m) + mt * N.ridge(x / 5200, z / 5200, 6) * 1900 + pk * smooth(0, .4, m) * 1500 + sw * N.ridge(x / 2600, z / 2600, 5) * 420;
+      return cliffs(N, x, z, m * 170 * smooth(-.02, .2, m) + m * 24 + hill * hill * 210 * smooth(.05, .5, m) + mt * N.ridge(x / 5200, z / 5200, 6) * 1900 + pk * smooth(0, .4, m) * 1500 + sw * N.ridge(x / 2600, z / 2600, 5) * 420, [[55, 48, .35], [190, 80, .5], [430, 130, .55], [840, 190, .5]]);
     };
   },
   isles(N) {
     const R = rng(77), B = [[-5200, 7600, 2600], [300, -600, 3300], [5400, -8200, 2700], [-11200, -5200, 2500], [11200, 5200, 2500], [-900, -2600, 2300]]; for (let i = 0; i < 34; i++) B.push([(R() - .5) * 36000, (R() - .5) * 36000, 700 + R() * R() * 2300]);
     return (x, z) => {
       const wx = x + N.fbm(x / 1900, z / 1900, 3) * 800, wz = z + N.fbm(x / 1900 + 31, z / 1900, 3) * 800, m = mask(B, wx, wz) - .5 + N.fbm(x / 900, z / 900, 4) * .2; if (m < 0) return Math.max(-120, m * 260);
-      return m * 60 + smooth(.02, .45, m) * (80 + N.ridge(x / 2100, z / 2100, 6) * 1350) * (.62 + .45 * N.n(x / 5000, z / 5000 + 5));
+      return cliffs(N, x, z, m * 60 + smooth(.02, .45, m) * (60 + N.ridge(x / 2600, z / 2600, 7) * 980) * (.62 + .45 * N.n(x / 5000, z / 5000 + 5)), [[38, 34, .55], [150, 70, .55], [360, 120, .6], [700, 150, .5]]);
     };
   },
   ridge(N) {

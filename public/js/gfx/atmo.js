@@ -5,11 +5,11 @@ export const G = { uSun: u(V3(0, 1, 0)), uSunCol: u(V3(1, 1, 1)), uZen: u(V3()),
 const hex = (r, g, b, k = 1) => [r * k, g * k, b * k];
 // el 太阳高度角，az 方位角；cloud: [底, 顶, 覆盖]
 export const TOD = {
-  day: { el: 42, az: 212, sun: hex(1, .955, .87, 3.5), zen: hex(.075, .2, .5), hor: hex(.5, .68, .9), horB: hex(.42, .6, .86), glow: hex(1, .88, .66, .55), fog: 1 / 34000, exp: 1.02, night: 0, cloud: [2500, 4050, .33], env: 1 },
-  dawn: { el: 11, az: 118, sun: hex(1, .67, .42, 3.5), zen: hex(.1, .2, .43), hor: hex(1.02, .66, .47), horB: hex(.42, .5, .7), glow: hex(1.2, .68, .38, 1), fog: 1 / 26000, exp: 1.2, night: .12, cloud: [2300, 3800, .38], env: 1 },
-  dusk: { el: 8, az: 247, sun: hex(1, .55, .26, 3.9), zen: hex(.085, .15, .36), hor: hex(1.12, .56, .3), horB: hex(.36, .38, .58), glow: hex(1.4, .62, .25, 1.1), fog: 1 / 27000, exp: 1.3, night: .25, cloud: [2450, 4050, .36], env: 1 },
-  storm: { el: 34, az: 200, sun: hex(.84, .9, 1, 1.25), zen: hex(.11, .145, .19), hor: hex(.33, .39, .45), horB: hex(.27, .33, .4), glow: hex(.7, .75, .8, .25), fog: 1 / 15000, exp: 1.65, night: .15, cloud: [2250, 4600, .6], env: 1, rain: 1 },
-  night: { el: 38, az: 160, sun: hex(.52, .66, 1, .62), zen: hex(.008, .016, .042), hor: hex(.04, .065, .115), horB: hex(.03, .05, .095), glow: hex(.3, .4, .6, .16), fog: 1 / 24000, exp: 2.7, night: 1, cloud: [2450, 3850, .3], env: 1 },
+  day: { el: 33, az: 212, sun: hex(1, .89, .71, 5.2), zen: hex(.052, .185, .52), hor: hex(.60, .70, .82), horB: hex(.36, .57, .86), glow: hex(1.05, .98, .86, .8), fog: 1 / 30000, exp: 1.02, night: 0, cloud: [2300, 4500, .44], env: 1 },
+  dawn: { el: 12, az: 118, sun: hex(1, .69, .44, 4.4), zen: hex(.1, .2, .43), hor: hex(1.02, .66, .47), horB: hex(.42, .5, .7), glow: hex(1.2, .68, .38, 1), fog: 1 / 23000, exp: 1.2, night: .12, cloud: [2200, 4200, .46], env: 1 },
+  dusk: { el: 8, az: 247, sun: hex(1, .57, .28, 4.8), zen: hex(.085, .15, .36), hor: hex(1.12, .56, .3), horB: hex(.36, .38, .58), glow: hex(1.4, .62, .25, 1.1), fog: 1 / 24000, exp: 1.3, night: .25, cloud: [2300, 4300, .44], env: 1 },
+  storm: { el: 34, az: 200, sun: hex(.84, .9, 1, 1.25), zen: hex(.11, .145, .19), hor: hex(.33, .39, .45), horB: hex(.27, .33, .4), glow: hex(.7, .75, .8, .25), fog: 1 / 15000, exp: 1.65, night: .15, cloud: [2000, 4900, .66], env: 1, rain: 1 },
+  night: { el: 38, az: 160, sun: hex(.52, .66, 1, .62), zen: hex(.008, .016, .042), hor: hex(.04, .065, .115), horB: hex(.03, .05, .095), glow: hex(.3, .4, .6, .16), fog: 1 / 24000, exp: 2.7, night: 1, cloud: [2350, 4100, .38], env: 1 },
 };
 export const ATMO = /* glsl */`
 uniform vec3 uSun, uSunCol, uZen, uHor, uHorB, uGlow; uniform vec4 uFog, uCloud; uniform float uTime, uNight, uFlash; uniform sampler2D tWeather; uniform vec2 uWind;
@@ -21,10 +21,10 @@ vec3 skyGrad( vec3 d ) {
 float fogAmt( vec3 wp, vec3 cam ) { vec3 v = wp - cam; float d = length( v ), H = uFog.y, dy = v.y / H, k = abs( dy ) < 1e-3 ? 1. : ( 1. - exp( -dy ) ) / dy; return 1. - exp( -uFog.x * d * exp( -max( cam.y, 0. ) / H ) * k ); }
 vec3 fogCol( vec3 r ) { return skyGrad( normalize( vec3( r.x, max( r.y, 0. ), r.z ) ) ); }
 vec3 aerial( vec3 c, vec3 wp, vec3 cam ) { return mix( c, fogCol( normalize( wp - cam ) ), fogAmt( wp, cam ) ); }
-vec3 ambC() { vec3 a = uZen * .6 + uHorB * .3; return mix( vec3( dot( a, vec3( .3, .5, .2 ) ) ), a, .55 ) * 1.12; }
+vec3 ambC() { vec3 a = uZen * .6 + uHorB * .34 + uHor * .05; return mix( vec3( dot( a, vec3( .3, .5, .2 ) ) ), a, .5 ) * 1.18; }
 float cover( vec2 p ) { return texture2D( tWeather, p * uCloud.w + uWind ).r; }
 // 云在地面投下的影子
-float cloudShade( vec3 p ) { vec2 q = p.xz + uSun.xz / max( uSun.y, .22 ) * ( uCloud.x + 300. - p.y ); return 1. - .62 * smoothstep( 1. - uCloud.z, 1. - uCloud.z + .3, cover( q ) ) * step( p.y, uCloud.x + 300. ); }
+float cloudShade( vec3 p ) { vec2 q = p.xz + uSun.xz / max( uSun.y, .22 ) * ( uCloud.x + 300. - p.y ); return 1. - .62 * smoothstep( 1. - uCloud.z + .04, 1. - uCloud.z + .4, cover( q ) ) * step( p.y, uCloud.x + 300. ); }
 `;
 export const atmoU = (o = {}) => ({ uSun: G.uSun, uSunCol: G.uSunCol, uZen: G.uZen, uHor: G.uHor, uHorB: G.uHorB, uGlow: G.uGlow, uFog: G.uFog, uTime: G.uTime, uNight: G.uNight, tWeather: G.tWeather, uCloud: G.uCloud, uWind: G.uWind, uFlash: G.uFlash, ...o });
 export function setTod(id, map) {

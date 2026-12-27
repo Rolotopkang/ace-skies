@@ -1,0 +1,3 @@
+// 开机时下载全部 Blender 资源
+import { loadPlanes } from './planes.js'; import { loadGround } from './ground.js'; import { loadProps } from './props.js'; import { loadCockpit } from './cockpit.js'; import { FRAMES } from './airframes.js';
+export async function loadArt(renderer, prog = () => {}) { const n = Object.keys(FRAMES).length + 1, k = [0, 0, 0], up = () => prog((k[0] * n + k[1] * 4 + k[2] * 3) / (n + 7)); await Promise.all([loadPlanes(renderer, undefined, (v) => { k[0] = v; up(); }), loadProps((v) => { k[1] = v; up(); }), loadCockpit(), loadGround().then(() => { k[2] = 1; up(); })]); prog(1); }

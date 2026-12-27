@@ -59,9 +59,22 @@
 - `public/js/game/` 对局、镜头、HUD、输入、声音、档案
 - `public/js/net/` WebSocket 与玩家直连
 - `public/js/ui/` 主菜单、机库、房间、结算
+- `public/assets/` Blender 生成的模型与贴图，约 16 MB，首次打开时下载
+- `art/` 生成这些素材的 Blender 脚本
 - `server.js` 自建服务器
 
 改动联机协议或地形生成后，请把 `public/js/net/p2p.js` 里的 `PREFIX` 加一，避免新旧版本互连。
+
+## 重新生成美术素材
+
+需要本机装有 Blender 5.x；找不到时用环境变量 `BLENDER` 指定可执行文件。
+
+```
+node tools/build-art.mjs                  # 全部
+node tools/build-art.mjs planes:f22a,j20  # 只做指定战机
+node tools/build-art.mjs props:ddg,town cockpit ground:rock
+node tools/shots.mjs .tmp/shots coast,deck high  # 按固定机位截图，检查画面与每帧耗时
+```
 
 ## 测试
 
@@ -71,4 +84,4 @@ npm run test:controls  # 用真实键盘与鼠标事件测两套键鼠操作和�
 npm run test:p2p  # 打包静态版，用真实的 Chrome / Edge 测玩家直连
 ```
 
-战机与地形均由代码生成，未使用外部美术素材。第三方库：three.js、PeerJS、ws（均为 MIT 许可）。本作为独立制作，与任何商业空战游戏无关。
+战机、舰船、房屋、座舱与地面材质由 `art/` 里的脚本在 Blender 中生成并烘焙，地形由代码生成，未使用外部美术素材。第三方库：three.js、PeerJS、ws（均为 MIT 许可）。本作为独立制作，与任何商业空战游戏无关。
