@@ -46,7 +46,7 @@ class App {
   endPlay(keep) { clearTimeout(this.et); this.paused = this.typing = false; if (this.state === 'play' || this.game.on) { this.inp.stop(); this.game.clear(); this.hud.stop(); } if (!keep) { this.snd.music('menu'); this.state = 'idle'; } }
   ending(m, win) { this.paused = this.typing = false; this.ui.close(); this.hud.big = this.hud.board = false; const g = this.game, row = m.rows.find((r) => r.id === g.meId), got = prof.settle({ row, win, mode: g.mode, humans: m.rows.filter((r) => r.human).length, stars: m.mis?.stars || 0, mission: m.mis?.id, gun: g.cnt.gun, heavy: g.cnt.heavy, streak: g.cnt.streak, time: m.time, test: !!this.test }); this.et = setTimeout(() => { if (this.game.on) this.ui.results(m, win, got); }, 3400); }
   chat(m) { this.say(m.name, m.m); } say(n, m) { this.ui.chatLine(n, m); } alive() {}
-  pause() { if (this.state !== 'play' || this.game.over || this.ui.modal) return; this.paused = true; if (document.pointerLockElement) document.exitPointerLock(); this.ui.pause(); if (this.solo1) this.net.send({ t: 'pause', on: true }); this.snd.fly({ on: 0 }, .1); }
+  pause() { if (this.state !== 'play' || this.game.over || this.ui.modal) return; this.paused = true; this.inp.free(); this.ui.pause(); if (this.solo1) this.net.send({ t: 'pause', on: true }); this.snd.fly({ on: 0 }, .1); }
   resume(quiet) { this.ui.close(); this.paused = false; if (this.solo1) this.net.send({ t: 'pause', on: false }); if (!quiet) this.inp.lock(); }
   // ---------- 画面循环 ----------
   frame(t) {
