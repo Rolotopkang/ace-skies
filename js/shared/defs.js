@@ -17,7 +17,7 @@ export const WEAPONS = {
 };
 export const SP_IDS = ['hvaa', 'qaam', 'aam4', 'laam', 'agm4', 'ugb', 'eml'];
 
-// spd 最大速度 m/s；acc 加速；turn 俯仰角速度 °/s；roll 滚转 °/s；yaw 偏航 °/s；st 隐身（缩短被锁定距离）；lv 解锁等级；cost 价格
+// spd 最大速度 m/s；acc 加速；turn 俯仰角速度 °/s；roll 滚转 °/s；yaw 偏航 °/s；st 隐身（缩短被锁定距离）；vtol 能垂直起降；lv 解锁等级；cost 价格
 const A = (id, name, cn, role, o) => ({ id, name, cn, role, hp: 100, st: 0, agm: 1, size: 9, ...o });
 export const AIRCRAFT = [
   A('fa18f', 'F/A-18F', '超级大黄蜂', '多用途舰载', { spd: 520, acc: 46, turn: 41, roll: 175, yaw: 13, hp: 108, sp: ['aam4', 'agm4', 'ugb'], lv: 1, cost: 0, bars: [58, 66, 70, 64, 68, 62] }),
@@ -26,7 +26,7 @@ export const AIRCRAFT = [
   A('a10c', 'A-10C', '雷电 II', '对地攻击', { spd: 330, acc: 34, turn: 37, roll: 140, yaw: 16, hp: 180, agm: 1.5, size: 11, sp: ['agm4', 'ugb', 'hvaa'], lv: 4, cost: 15000, bars: [22, 52, 84, 34, 98, 98] }),
   A('f15ex', 'F-15EX', '鹰 II', '重型截击', { spd: 610, acc: 60, turn: 40, roll: 165, yaw: 12, hp: 115, size: 10, sp: ['aam4', 'laam', 'ugb'], lv: 6, cost: 24000, bars: [84, 62, 64, 82, 62, 66] }),
   A('su35', 'Su-35S', '侧卫 E', '超机动格斗', { spd: 580, acc: 54, turn: 48, roll: 180, yaw: 17, hp: 110, size: 10.5, sp: ['qaam', 'aam4', 'agm4'], lv: 8, cost: 32000, bars: [76, 86, 58, 80, 56, 64] }),
-  A('f35b', 'F-35B', '闪电 II', '支援打击', { spd: 500, acc: 50, turn: 42, roll: 175, yaw: 14, hp: 112, st: .3, agm: 1.25, sp: ['agm4', 'ugb', 'hvaa'], lv: 10, cost: 42000, bars: [52, 70, 82, 70, 88, 64] }),
+  A('f35b', 'F-35B', '闪电 II', '支援打击', { vtol: 1, spd: 500, acc: 50, turn: 42, roll: 175, yaw: 14, hp: 112, st: .3, agm: 1.25, sp: ['agm4', 'ugb', 'hvaa'], lv: 10, cost: 42000, bars: [52, 70, 82, 70, 88, 64] }),
   A('j20', 'J-20', '威龙', '制空拦截', { spd: 620, acc: 60, turn: 45, roll: 175, yaw: 13, st: .32, size: 10, sp: ['laam', 'hvaa', 'aam4'], lv: 13, cost: 58000, bars: [88, 78, 74, 90, 50, 62] }),
   A('su57', 'Su-57', '重犯', '多用途战机', { spd: 610, acc: 60, turn: 49, roll: 185, yaw: 18, st: .26, size: 10, sp: ['qaam', 'laam', 'agm4'], lv: 16, cost: 72000, bars: [86, 91, 66, 88, 64, 62] }),
   A('f22a', 'F-22A', '猛禽', '隐身空优', { spd: 625, acc: 64, turn: 50, roll: 195, yaw: 16, st: .36, sp: ['aam4', 'qaam', 'eml'], lv: 20, cost: 95000, bars: [90, 94, 78, 96, 48, 60] }),
