@@ -3,7 +3,7 @@ import * as THREE from 'three'; import { clamp, damp, lerp, sat, smooth } from '
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), M = new THREE.Matrix4(), a = V(), b = V(), c = V(), q = Q(), O = new THREE.Vector3();
 export const VIEWS = ['追尾视角', '贴近视角', '机头视角'];
 export class Cam {
-  constructor(cam, set) { this.cam = cam; this.set = set; this.view = 0; this.q = Q(); this.aim = V().set(0, 0, -1); this.dist = 24; this.shake = 0; this.fov = 60; this.intro = 0; this.look = 0; this.lq = Q(); this.fx = this.fy = 0; this.g = 0; this.t = 0; this.kick = V(); }
+  constructor(cam, set) { this.cam = cam; this.set = set; this.view = 0; this.q = Q(); this.aim = V().set(0, 0, -1); this.dist = 24; this.shake = 0; this.fov = 60; this.intro = 0; this.look = 0; this.lq = Q(); this.fx = this.fy = 0; this.g = 0; this.t = 0; this.zm = 0; this.kick = V(); }
   snap(u) { this.q.copy(u.q); this.aim.set(0, 0, -1).applyQuaternion(u.q); this.look = 0; this.fx = this.fy = 0; }
   lookQ(f, up, out) { M.lookAt(O, f, up); return out.setFromRotationMatrix(M); }
   // 鼠标移动量旋转瞄准方向（以镜头为参照）
@@ -24,7 +24,7 @@ export class Cam {
     if (this.intro > 0) { this.intro -= dt; const u = 1 - smooth(0, 1, 1 - this.intro / 3.2), e = new THREE.Euler(-.12 + u * .2, u * 2.7, 0, 'YXZ'), qq = new THREE.Quaternion().setFromEuler(e); R.multiply(qq); C.position.copy(plane.position).add(c.set(0, h0 * (1 - u * .6), this.dist * (1 - u * .3)).applyQuaternion(R)); }
     const k = this.set.shake, near = o.near < 120 ? (1 - o.near / 120) * sp : 0, hv = (this.shake * .9 + body.hg * .1 * body.turnK + near * .22 + body.stall * .3 + ab * sp * .035 + (o.gun ? .07 : 0)) * k, t = this.t; this.shake = Math.max(0, this.shake - dt * (1.2 + this.shake)); const n = (s) => Math.sin(t * 37.1 + s * 9.1) * .5 + Math.sin(t * 61.7 + s * 4.3) * .35 + Math.sin(t * 23.3 + s * 17.7) * .4;
     C.position.add(c.set(n(1), n(2), 0).multiplyScalar(hv * .5 * S).applyQuaternion(R)); C.quaternion.copy(R).multiply(this.lq.setFromEuler(new THREE.Euler(n(3) * hv * .012, n(4) * hv * .012, n(5) * hv * .016)));
-    const fv = (62 + sp * 9 + ab * 5 - (nose ? -4 : 0)) * this.set.fov; this.fov = damp(this.fov, fv, 4, dt); C.fov = this.fov; if (o.floor) { const y = o.floor(C.position.x, C.position.z) + 2.5; if (C.position.y < y) C.position.y = y; } C.updateProjectionMatrix(); C.updateMatrixWorld();
+    const fv = (62 + sp * 9 + ab * 5 - (nose ? -4 : 0)) * this.set.fov; /* 右键瞄准时放大 */ const z = 1 - .45 * this.zm; this.zm = damp(this.zm, inp.zoom ? 1 : 0, 11, dt); this.fov = damp(this.fov / z, fv, 4, dt) * (1 - .45 * this.zm); C.fov = this.fov; if (o.floor) { const y = o.floor(C.position.x, C.position.z) + 2.5; if (C.position.y < y) C.position.y = y; } C.updateProjectionMatrix(); C.updateMatrixWorld();
   }
   // 围绕一点旋转（坠毁、结算、菜单）
   orbit(p, r, h, sp, dt, floor) { this.oa = (this.oa || 0) + sp * dt; const C = this.cam; b.set(p.x + Math.cos(this.oa) * r, p.y + h, p.z + Math.sin(this.oa) * r); if (floor) b.y = Math.max(b.y, floor(b.x, b.z) + 6); C.position.lerp(b, 1 - Math.exp(-2.2 * dt)); this.lookQ(c.copy(p).sub(C.position).normalize(), a.set(0, 1, 0), this.lq); C.quaternion.slerp(this.lq, 1 - Math.exp(-5 * dt)); this.fov = C.fov = damp(this.fov, 55, 2, dt); C.updateProjectionMatrix(); C.updateMatrixWorld(); }

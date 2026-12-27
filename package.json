@@ -8,6 +8,7 @@
     "start": "node server.js",
     "test": "node tools/test-sim.mjs && node tools/test-server.mjs",
     "build:pages": "node tools/build-pages.mjs",
+    "test:controls": "node tools/build-pages.mjs && node tools/test-controls.mjs",
     "test:p2p": "node tools/build-pages.mjs && node tools/test-p2p.mjs"
   },
   "dependencies": {
